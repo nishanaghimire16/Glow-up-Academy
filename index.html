@@ -1,1 +1,914 @@
-<h1> this website is for skincare , glowup and beauty training</h1>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GlowUp Academy | Beauty Services & Training</title>
+  <meta name="description" content="GlowUp Academy offers professional beauty services and hands-on training in nail art, manicure & pedicure, lashes, makeup, hair styling, facial, skincare, threading, waxing, and more." />
+  <meta name="keywords" content="GlowUp Academy, beauty academy, nail art, manicure, pedicure, lashes, wedding makeup, party makeup, self makeup, HD makeup, hair color, hair cut, hair styling, facial, skin treatment, eyebrow threading, waxing, beauty training" />
+  <meta name="author" content="GlowUp Academy" />
+  <meta name="theme-color" content="#d81b60" />
+  <style>
+    :root {
+      --bg: #fff8fb;
+      --card: rgba(255,255,255,0.88);
+      --text: #2b1d25;
+      --muted: #6f6270;
+      --primary: #d81b60;
+      --primary-dark: #b3154f;
+      --secondary: #7c3aed;
+      --accent: #ffb703;
+      --soft: #ffe3ee;
+      --line: rgba(216, 27, 96, 0.10);
+      --shadow: 0 20px 50px rgba(72, 18, 40, 0.12);
+      --radius: 26px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at top left, #ffe1ee 0%, transparent 25%),
+        radial-gradient(circle at top right, #efe2ff 0%, transparent 22%),
+        linear-gradient(180deg, #fffafc, #fff5f9 55%, #fffafc 100%);
+    }
+
+    a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; display: block; }
+    .container {
+      width: min(1180px, calc(100% - 32px));
+      margin: 0 auto;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(18px);
+      background: rgba(255, 248, 251, 0.82);
+      border-bottom: 1px solid rgba(216, 27, 96, 0.08);
+    }
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      padding: 16px 0;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 900;
+      letter-spacing: 0.2px;
+      white-space: nowrap;
+    }
+    .logo {
+      width: 44px;
+      height: 44px;
+      border-radius: 16px;
+      display: grid;
+      place-items: center;
+      color: white;
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      box-shadow: 0 12px 30px rgba(216, 27, 96, 0.30);
+      font-size: 22px;
+    }
+    .brand span {
+      font-size: 1.05rem;
+    }
+    .brand small {
+      display: block;
+      color: var(--muted);
+      font-weight: 600;
+      letter-spacing: 0;
+      margin-top: 2px;
+      font-size: 0.78rem;
+    }
+
+    .menu-toggle {
+      display: none;
+      border: 0;
+      background: white;
+      border-radius: 14px;
+      padding: 12px 14px;
+      box-shadow: var(--shadow);
+      cursor: pointer;
+      font-size: 1rem;
+    }
+
+    .menu {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+    .menu a {
+      padding: 10px 14px;
+      border-radius: 999px;
+      font-weight: 700;
+      color: var(--text);
+      transition: 0.25s ease;
+    }
+    .menu a:hover,
+    .menu a.active {
+      background: var(--soft);
+      color: var(--primary-dark);
+    }
+
+    .hero {
+      padding: 34px 0 28px;
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 26px;
+      align-items: center;
+    }
+    .hero-copy {
+      padding: 20px 0;
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255,255,255,0.9);
+      border: 1px solid rgba(216, 27, 96, 0.12);
+      color: var(--primary-dark);
+      padding: 10px 14px;
+      border-radius: 999px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.04);
+      font-weight: 700;
+      margin-bottom: 18px;
+    }
+    h1 {
+      font-size: clamp(2.4rem, 5vw, 4.8rem);
+      line-height: 0.98;
+      margin: 0 0 16px;
+      letter-spacing: -1.4px;
+    }
+    .gradient-text {
+      background: linear-gradient(90deg, var(--primary), var(--secondary));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .lead {
+      font-size: 1.05rem;
+      line-height: 1.8;
+      color: var(--muted);
+      max-width: 62ch;
+      margin: 0 0 22px;
+    }
+    .hero-actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 10px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 14px 18px;
+      border-radius: 16px;
+      font-weight: 800;
+      border: 1px solid transparent;
+      transition: 0.25s ease;
+      cursor: pointer;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      color: white;
+      box-shadow: 0 16px 35px rgba(216, 27, 96, 0.28);
+    }
+    .btn-primary:hover { transform: translateY(-2px); }
+    .btn-secondary {
+      background: white;
+      border-color: rgba(216, 27, 96, 0.12);
+      color: var(--text);
+      box-shadow: var(--shadow);
+    }
+    .btn-secondary:hover { transform: translateY(-2px); }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 22px;
+    }
+    .stat {
+      background: rgba(255,255,255,0.85);
+      border: 1px solid rgba(216, 27, 96, 0.08);
+      border-radius: 20px;
+      padding: 16px;
+      box-shadow: 0 12px 34px rgba(0,0,0,0.05);
+    }
+    .stat strong {
+      font-size: 1.35rem;
+      display: block;
+      margin-bottom: 6px;
+      color: var(--primary-dark);
+    }
+    .stat span {
+      color: var(--muted);
+      font-weight: 600;
+      font-size: 0.94rem;
+    }
+
+    .hero-card {
+      position: relative;
+      min-height: 660px;
+      border-radius: 34px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(216, 27, 96, 0.12);
+      background: white;
+    }
+    .hero-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: saturate(1.05) contrast(1.02);
+    }
+    .hero-overlay {
+      position: absolute;
+      inset: auto 18px 18px 18px;
+      background: rgba(255, 255, 255, 0.88);
+      border: 1px solid rgba(255,255,255,0.4);
+      padding: 18px;
+      border-radius: 24px;
+      backdrop-filter: blur(16px);
+      box-shadow: 0 14px 40px rgba(0,0,0,0.12);
+    }
+    .hero-overlay h3 {
+      margin: 0 0 8px;
+      font-size: 1.1rem;
+    }
+    .hero-overlay p {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.6;
+      font-size: 0.96rem;
+    }
+
+    section {
+      padding: 18px 0 30px;
+    }
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: end;
+      gap: 16px;
+      margin: 18px 0 18px;
+      flex-wrap: wrap;
+    }
+    .section-head h2 {
+      margin: 0;
+      font-size: clamp(1.5rem, 3vw, 2.5rem);
+      letter-spacing: -0.8px;
+    }
+    .section-head p {
+      margin: 0;
+      max-width: 62ch;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+
+    .service-menu {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .menu-card {
+      background: rgba(255,255,255,0.9);
+      border: 1px solid rgba(216, 27, 96, 0.09);
+      border-radius: 22px;
+      padding: 18px;
+      box-shadow: 0 14px 36px rgba(0,0,0,0.05);
+      transition: 0.25s ease;
+    }
+    .menu-card:hover { transform: translateY(-4px); }
+    .menu-card h3 {
+      margin: 10px 0 6px;
+      font-size: 1rem;
+    }
+    .menu-card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.93rem;
+      line-height: 1.55;
+    }
+    .icon-badge {
+      width: 46px;
+      height: 46px;
+      border-radius: 16px;
+      display: grid;
+      place-items: center;
+      font-size: 1.2rem;
+      background: linear-gradient(135deg, #ffe3ee, #efe2ff);
+    }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+    .service-card {
+      overflow: hidden;
+      background: var(--card);
+      border-radius: 28px;
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(216, 27, 96, 0.09);
+      display: flex;
+      flex-direction: column;
+      min-height: 100%;
+    }
+    .service-card .thumb {
+      height: 230px;
+      position: relative;
+      overflow: hidden;
+    }
+    .service-card .thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: 0.5s ease;
+    }
+    .service-card:hover .thumb img { transform: scale(1.04); }
+    .tag {
+      position: absolute;
+      left: 14px;
+      top: 14px;
+      background: rgba(255,255,255,0.9);
+      color: var(--primary-dark);
+      font-weight: 800;
+      padding: 8px 12px;
+      border-radius: 999px;
+      box-shadow: 0 12px 28px rgba(0,0,0,0.08);
+      font-size: 0.82rem;
+    }
+    .service-body {
+      padding: 18px;
+      display: grid;
+      gap: 12px;
+      flex: 1;
+    }
+    .service-body h3 {
+      margin: 0;
+      font-size: 1.15rem;
+    }
+    .service-body p {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.7;
+      font-size: 0.95rem;
+    }
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .chip {
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: #faf4fb;
+      border: 1px solid rgba(216, 27, 96, 0.08);
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #5f3150;
+    }
+
+    .training {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+      align-items: stretch;
+    }
+    .panel {
+      background: rgba(255,255,255,0.9);
+      border: 1px solid rgba(216, 27, 96, 0.09);
+      border-radius: 28px;
+      padding: 24px;
+      box-shadow: var(--shadow);
+    }
+    .panel h3 { margin-top: 0; font-size: 1.3rem; }
+    .panel p, .panel li { color: var(--muted); line-height: 1.8; }
+    .panel ul {
+      margin: 14px 0 0;
+      padding-left: 20px;
+    }
+    .training-image {
+      min-height: 100%;
+      border-radius: 28px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(216, 27, 96, 0.09);
+      position: relative;
+    }
+    .training-image img { width: 100%; height: 100%; object-fit: cover; }
+    .training-image .overlay {
+      position: absolute;
+      inset: auto 18px 18px 18px;
+      background: rgba(255,255,255,0.88);
+      padding: 16px;
+      border-radius: 22px;
+      backdrop-filter: blur(12px);
+    }
+    .training-image .overlay strong { display: block; margin-bottom: 6px; }
+    .training-image .overlay span { color: var(--muted); line-height: 1.6; }
+
+    .gallery {
+      display: grid;
+      grid-template-columns: 1.3fr 0.7fr 0.7fr;
+      gap: 16px;
+    }
+    .gallery .gcard {
+      min-height: 290px;
+      border-radius: 28px;
+      overflow: hidden;
+      position: relative;
+      box-shadow: var(--shadow);
+    }
+    .gallery .gcard img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .gallery .gcard .label {
+      position: absolute;
+      left: 16px;
+      bottom: 16px;
+      background: rgba(255,255,255,0.9);
+      padding: 10px 14px;
+      border-radius: 999px;
+      font-weight: 800;
+      color: #4a2a3c;
+    }
+
+    .pricing {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+    .price-card {
+      background: rgba(255,255,255,0.92);
+      border: 1px solid rgba(216, 27, 96, 0.09);
+      border-radius: 28px;
+      padding: 24px;
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+    }
+    .price-card.featured {
+      border-color: rgba(216, 27, 96, 0.24);
+      transform: translateY(-6px);
+      background: linear-gradient(180deg, #fff, #fff6fa);
+    }
+    .price-card h3 { margin: 0 0 8px; }
+    .price-card .price {
+      font-size: 2.1rem;
+      font-weight: 900;
+      color: var(--primary-dark);
+      margin: 8px 0 14px;
+    }
+    .price-card ul {
+      margin: 0;
+      padding-left: 18px;
+      color: var(--muted);
+      line-height: 1.9;
+    }
+
+    .contact {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+      align-items: stretch;
+    }
+    form {
+      display: grid;
+      gap: 12px;
+    }
+    input, select, textarea {
+      width: 100%;
+      border-radius: 16px;
+      border: 1px solid rgba(216, 27, 96, 0.12);
+      padding: 14px 16px;
+      font: inherit;
+      background: white;
+      outline: none;
+    }
+    textarea { min-height: 140px; resize: vertical; }
+    input:focus, select:focus, textarea:focus {
+      border-color: rgba(216, 27, 96, 0.35);
+      box-shadow: 0 0 0 4px rgba(216, 27, 96, 0.08);
+    }
+
+    .footer {
+      padding: 24px 0 36px;
+      color: var(--muted);
+      text-align: center;
+    }
+    .footer strong { color: var(--text); }
+
+    .floating {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      z-index: 30;
+      display: grid;
+      gap: 10px;
+    }
+    .float-btn {
+      width: 54px;
+      height: 54px;
+      border-radius: 18px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      color: white;
+      font-size: 1.2rem;
+      box-shadow: 0 16px 36px rgba(0,0,0,0.22);
+    }
+
+    @media (max-width: 1024px) {
+      .hero-grid, .training, .contact, .pricing, .gallery, .cards-grid, .service-menu {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .hero-card { min-height: 560px; }
+    }
+
+    @media (max-width: 760px) {
+      .menu-toggle { display: inline-flex; }
+      .menu {
+        display: none;
+        width: 100%;
+        padding: 10px 0 4px;
+      }
+      .menu.open { display: flex; }
+      .nav { flex-wrap: wrap; }
+      .hero-grid, .training, .contact, .pricing, .gallery, .cards-grid, .service-menu, .stats {
+        grid-template-columns: 1fr;
+      }
+      .hero-card { min-height: 460px; }
+      h1 { line-height: 1.05; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container nav">
+      <a class="brand" href="#home" aria-label="GlowUp Academy Home">
+        <div class="logo">✦</div>
+        <div>
+          <span>GlowUp Academy</span>
+          <small>Beauty services & professional training</small>
+        </div>
+      </a>
+
+      <button class="menu-toggle" id="menuToggle" aria-label="Open menu">☰ Menu</button>
+
+      <nav class="menu" id="menu">
+        <a class="active" href="#home">Home</a>
+        <a href="#services">Services</a>
+        <a href="#training">Training</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#pricing">Packages</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="home" class="hero container">
+    <div class="hero-grid">
+      <div class="hero-copy">
+        <div class="pill">✨ Beauty, confidence, and career training</div>
+        <h1>Welcome to <span class="gradient-text">GlowUp Academy</span></h1>
+        <p class="lead">
+          GlowUp Academy offers modern beauty services and hands-on professional training for students and clients.
+          From nail art and lashes to wedding makeup, hair styling, facial care, waxing, threading, and advanced skin treatment,
+          we bring elegance, skill, and confidence together in one place.
+        </p>
+
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#services">Explore Services</a>
+          <a class="btn btn-secondary" href="#contact">Book Appointment</a>
+        </div>
+
+        <div class="stats">
+          <div class="stat">
+            <strong>15+</strong>
+            <span>Beauty services</span>
+          </div>
+          <div class="stat">
+            <strong>Hands-on</strong>
+            <span>Training programs</span>
+          </div>
+          <div class="stat">
+            <strong>Modern</strong>
+            <span>Stylish results</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-card">
+        <img src="https://images.unsplash.com/photo-1522337660859-02fbefca4702?auto=format&fit=crop&w=1400&q=80" alt="Elegant beauty salon makeup and styling" />
+        <div class="hero-overlay">
+          <h3>Beauty services for every occasion</h3>
+          <p>Wedding glam, party looks, self-makeup lessons, hair styling, skincare, and more — designed for a polished and attractive final look.</p>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <section class="container" id="services">
+    <div class="section-head">
+      <div>
+        <h2>Our Main Services</h2>
+        <p>Here is a clean menu of the services you can display on your website. Each service is written in a professional way for customers and students.</p>
+      </div>
+    </div>
+
+    <div class="service-menu">
+      <article class="menu-card"><div class="icon-badge">💅</div><h3>Nail Art</h3><p>Creative nail designs, extensions, and elegant finishing for any occasion.</p></article>
+      <article class="menu-card"><div class="icon-badge">🦶</div><h3>Manicure & Pedicure</h3><p>Relaxing hand and foot care for soft, clean, and healthy nails.</p></article>
+      <article class="menu-card"><div class="icon-badge">👁️</div><h3>Lashes</h3><p>Classic, volume, and glamorous lash enhancement for beautiful eyes.</p></article>
+      <article class="menu-card"><div class="icon-badge">💄</div><h3>Wedding Makeup</h3><p>Bridal makeup for a glowing, long-lasting and photogenic look.</p></article>
+      <article class="menu-card"><div class="icon-badge">🎉</div><h3>Party Makeup</h3><p>Fresh and trendy makeup styles for parties and special events.</p></article>
+      <article class="menu-card"><div class="icon-badge">✨</div><h3>Self Makeup</h3><p>Learn how to do your own makeup step by step with easy techniques.</p></article>
+      <article class="menu-card"><div class="icon-badge">📸</div><h3>HD Makeup</h3><p>Camera-ready makeup that looks smooth and flawless in real life and photos.</p></article>
+      <article class="menu-card"><div class="icon-badge">🪞</div><h3>Basic Makeup</h3><p>Simple everyday makeup for office, college, and daily confidence.</p></article>
+    </div>
+  </section>
+
+  <section class="container">
+    <div class="cards-grid">
+      <article class="service-card">
+        <div class="thumb">
+          <img src="https://images.unsplash.com/photo-1604654894610-df63bc536371?auto=format&fit=crop&w=1200&q=80" alt="Nail art design" />
+          <div class="tag">Nail Art</div>
+        </div>
+        <div class="service-body">
+          <h3>Creative Nail Art & Extensions</h3>
+          <p>Elegant nail polish, design patterns, bridal nails, glossy finishes, and custom looks for a polished style.</p>
+          <div class="chips"><span class="chip">Acrylic</span><span class="chip">Gel Nails</span><span class="chip">Bridal Nails</span></div>
+        </div>
+      </article>
+
+      <article class="service-card">
+        <div class="thumb">
+          <img src="https://images.unsplash.com/photo-1487412947147-5cebf100ffc2?auto=format&fit=crop&w=1200&q=80" alt="Professional makeup service" />
+          <div class="tag">Makeup</div>
+        </div>
+        <div class="service-body">
+          <h3>Wedding, Party & HD Makeup</h3>
+          <p>Soft glam, bold glam, bridal glam, and HD techniques that suit skin tone, style, and occasion.</p>
+          <div class="chips"><span class="chip">Bridal</span><span class="chip">Party</span><span class="chip">HD Finish</span></div>
+        </div>
+      </article>
+
+      <article class="service-card">
+        <div class="thumb">
+          <img src="https://images.unsplash.com/photo-1522337340093-0b4f0f2d5e3a?auto=format&fit=crop&w=1200&q=80" alt="Hair styling and beauty salon" />
+          <div class="tag">Hair</div>
+        </div>
+        <div class="service-body">
+          <h3>Hair Colour, Hair Cut & Hair Styling</h3>
+          <p>Professional colouring, trendy cuts, straightening, curls, and styling to match your face shape.</p>
+          <div class="chips"><span class="chip">Straight</span><span class="chip">Curls</span><span class="chip">Color</span></div>
+        </div>
+      </article>
+
+      <article class="service-card">
+        <div class="thumb">
+          <img src="https://images.unsplash.com/photo-1512496015851-a90fb38ba796?auto=format&fit=crop&w=1200&q=80" alt="Facial and skincare treatment" />
+          <div class="tag">Skin Care</div>
+        </div>
+        <div class="service-body">
+          <h3>Facial, Skin Treatment & Face Massage</h3>
+          <p>Glow-enhancing facials, deep cleansing, skin care treatments, and soothing face massage services.</p>
+          <div class="chips"><span class="chip">Glow Facial</span><span class="chip">Treatment</span><span class="chip">Massage</span></div>
+        </div>
+      </article>
+
+      <article class="service-card">
+        <div class="thumb">
+          <img src="https://images.unsplash.com/photo-1515377905703-c4788e51af15?auto=format&fit=crop&w=1200&q=80" alt="Eyebrow threading and shaping" />
+          <div class="tag">Brows</div>
+        </div>
+        <div class="service-body">
+          <h3>Eyebrow Threading & Shaping</h3>
+          <p>Neat, clean, and balanced brow shaping to enhance your natural facial features.</p>
+          <div class="chips"><span class="chip">Threading</span><span class="chip">Shaping</span><span class="chip">Brow Care</span></div>
+        </div>
+      </article>
+
+      <article class="service-card">
+        <div class="thumb">
+          <img src="https://images.unsplash.com/photo-1521590832167-7bcbfaa6381f?auto=format&fit=crop&w=1200&q=80" alt="Waxing and skincare in beauty salon" />
+          <div class="tag">Waxing</div>
+        </div>
+        <div class="service-body">
+          <h3>Waxing & Smooth Skin Care</h3>
+          <p>Comfortable waxing services designed for clean, smooth, and refreshed skin.</p>
+          <div class="chips"><span class="chip">Full Body</span><span class="chip">Safe Care</span><span class="chip">Smooth Finish</span></div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="container" id="training">
+    <div class="section-head">
+      <div>
+        <h2>Training Programs</h2>
+        <p>GlowUp Academy also provides training in all the services listed above, so students can learn both professional service and practical skill.</p>
+      </div>
+    </div>
+
+    <div class="training">
+      <div class="panel">
+        <h3>Professional Beauty Course Overview</h3>
+        <p>
+          Our training is designed for beginners, students, and aspiring beauty professionals.
+          Learn practical techniques, product knowledge, hygiene, client handling, and salon-ready execution.
+        </p>
+        <ul>
+          <li>Nail art and nail extension training</li>
+          <li>Manicure and pedicure training</li>
+          <li>Lashes application and styling</li>
+          <li>Wedding makeup, party makeup, self makeup, and HD makeup training</li>
+          <li>Hair colour, hair cut, straightening, and curls training</li>
+          <li>Facial, skin treatment, and face massage training</li>
+          <li>Eyebrow threading, shaping, and waxing training</li>
+          <li>Certificate support after course completion</li>
+        </ul>
+      </div>
+
+      <div class="training-image">
+        <img src="https://images.unsplash.com/photo-1582095133179-bfd08e2fc6b3?auto=format&fit=crop&w=1400&q=80" alt="Beauty academy training session" />
+        <div class="overlay">
+          <strong>Learn. Practice. Grow.</strong>
+          <span>Step-by-step academy training for beauty careers, salon jobs, and personal skill development.</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="container" id="gallery">
+    <div class="section-head">
+      <div>
+        <h2>Attractive Service Gallery</h2>
+        <p>A modern visual section that matches your services and gives the website a premium beauty-academy look.</p>
+      </div>
+    </div>
+
+    <div class="gallery">
+      <div class="gcard">
+        <img src="https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=1400&q=80" alt="Makeup and beauty portrait" />
+        <div class="label">Makeup & Glam</div>
+      </div>
+      <div class="gcard">
+        <img src="https://images.unsplash.com/photo-1527799820374-dcf8d9d4a388?auto=format&fit=crop&w=900&q=80" alt="Hair styling and beauty" />
+        <div class="label">Hair Styling</div>
+      </div>
+      <div class="gcard">
+        <img src="https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=900&q=80" alt="Beautiful nails and hand care" />
+        <div class="label">Nail Care</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="container" id="pricing">
+    <div class="section-head">
+      <div>
+        <h2>Packages</h2>
+        <p>You can change these to your actual prices later. They are written as display packages for a clean website layout.</p>
+      </div>
+    </div>
+
+    <div class="pricing">
+      <article class="price-card">
+        <h3>Basic Beauty Service</h3>
+        <div class="price">Custom</div>
+        <ul>
+          <li>Basic makeup</li>
+          <li>Eyebrow threading</li>
+          <li>Waxing</li>
+          <li>Face massage</li>
+        </ul>
+      </article>
+
+      <article class="price-card featured">
+        <h3>Popular Glam Package</h3>
+        <div class="price">Custom</div>
+        <ul>
+          <li>Party makeup</li>
+          <li>Lashes</li>
+          <li>Hair styling</li>
+          <li>Nail art</li>
+        </ul>
+      </article>
+
+      <article class="price-card">
+        <h3>Academy Training</h3>
+        <div class="price">Custom</div>
+        <ul>
+          <li>Professional courses</li>
+          <li>Hands-on practice</li>
+          <li>All services training</li>
+          <li>Certificate support</li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <section class="container" id="contact">
+    <div class="section-head">
+      <div>
+        <h2>Contact & Booking</h2>
+        <p>Add your own phone number, address, and WhatsApp link here. The form below is ready for your website.</p>
+      </div>
+    </div>
+
+    <div class="contact">
+      <div class="panel">
+        <h3>Book an Appointment</h3>
+        <form>
+          <input type="text" placeholder="Your name" />
+          <input type="tel" placeholder="Phone number" />
+          <select>
+            <option>Choose service</option>
+            <option>Nail Art</option>
+            <option>Manicure & Pedicure</option>
+            <option>Lashes</option>
+            <option>Wedding Makeup</option>
+            <option>Party Makeup</option>
+            <option>Self Makeup</option>
+            <option>HD Makeup</option>
+            <option>Basic Makeup</option>
+            <option>Hair Colour</option>
+            <option>Hair Cut</option>
+            <option>Hair Styling</option>
+            <option>Facial</option>
+            <option>Skin Treatment</option>
+            <option>Face Massage</option>
+            <option>Eyebrow Threading & Shaping</option>
+            <option>Waxing</option>
+            <option>Training Course</option>
+          </select>
+          <textarea placeholder="Write your message or preferred date/time"></textarea>
+          <button class="btn btn-primary" type="button">Send Booking Request</button>
+        </form>
+      </div>
+
+      <div class="panel">
+        <h3>Why GlowUp Academy?</h3>
+        <p>
+          We focus on clean service presentation, professional training, modern beauty looks, and a friendly academy environment.
+          This layout is ideal for a salon, academy, or beauty business website.
+        </p>
+        <ul>
+          <li>Attractive modern design</li>
+          <li>Service menu with clear categories</li>
+          <li>Beauty-matched images for each section</li>
+          <li>Mobile-friendly responsive layout</li>
+          <li>Easy to edit for your business details</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer container">
+    <p><strong>GlowUp Academy</strong> — Beauty services and training for confident, stylish, and skilled glow-ups.</p>
+    <p>© 2026 GlowUp Academy. All rights reserved.</p>
+  </footer>
+
+  <div class="floating" aria-label="Quick actions">
+    <a class="float-btn" href="#home" title="Back to top">↑</a>
+    <a class="float-btn" href="#contact" title="Book now">✦</a>
+  </div>
+
+  <script>
+    const menuToggle = document.getElementById('menuToggle');
+    const menu = document.getElementById('menu');
+
+    menuToggle.addEventListener('click', () => {
+      menu.classList.toggle('open');
+    });
+
+    const navLinks = document.querySelectorAll('.menu a');
+    navLinks.forEach(link => {
+      link.addEventListener('click', () => {
+        navLinks.forEach(a => a.classList.remove('active'));
+        link.classList.add('active');
+        if (window.innerWidth < 760) menu.classList.remove('open');
+      });
+    });
+  </script>
+</body>
+</html>
