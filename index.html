@@ -1,6 +1,547 @@
-<!DOCTYPE html>
+
+<!doctype html>
 <html lang="en">
 <head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+  <meta name="theme-color" content="#d81b60" />
+  <meta name="author" content="GlowUp Academy" />
+  <meta name="keywords" content="GlowUp Academy, beauty services in Butwal, beauty training in Butwal, nail art, manicure pedicure, lashes, wedding makeup, party makeup, HD makeup, hair styling, facial, waxing, eyebrow threading, beauty academy Nepal" />
+
+  <title>GlowUp Academy | Beauty Services & Professional Training in Butwal</title>
+  <meta name="description" content="GlowUp Academy offers beauty services and professional training in Butwal, Nepal. Book nail art, makeup, hair styling, facial, waxing, threading, lashes, and more." />
+  <link rel="canonical" href="https://nishanaghimire16.github.io/Glow-up-Academy/" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="GlowUp Academy" />
+  <meta property="og:title" content="GlowUp Academy | Beauty Services & Professional Training in Butwal" />
+  <meta property="og:description" content="Beauty services and hands-on training in nail art, makeup, hair styling, facial care, waxing, threading, lashes, and more." />
+  <meta property="og:url" content="https://nishanaghimire16.github.io/Glow-up-Academy/" />
+  <meta property="og:image" content="https://nishanaghimire16.github.io/Glow-up-Academy/assets/og-cover.jpg" />
+  <meta property="og:image:alt" content="GlowUp Academy beauty services and training" />
+
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="GlowUp Academy | Beauty Services & Professional Training in Butwal" />
+  <meta name="twitter:description" content="Book beauty services and join professional training at GlowUp Academy." />
+  <meta name="twitter:image" content="https://nishanaghimire16.github.io/Glow-up-Academy/assets/og-cover.jpg" />
+
+  <link rel="icon" href="/favicon.ico" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+
+  <style>
+    :root{
+      --primary:#d81b60;
+      --primary-dark:#ad1457;
+      --text:#1f2937;
+      --muted:#6b7280;
+      --bg:#fff;
+      --soft:#fff4f8;
+      --border:#f0d7e2;
+      --shadow:0 10px 30px rgba(216,27,96,.12);
+      --radius:20px;
+      --max:1180px;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;
+      color:var(--text);
+      background:var(--bg);
+      line-height:1.6;
+    }
+    img{max-width:100%;display:block}
+    a{text-decoration:none;color:inherit}
+    .container{width:min(100% - 2rem, var(--max)); margin-inline:auto}
+    .skip-link{
+      position:absolute; left:-999px; top:auto; width:1px; height:1px; overflow:hidden;
+    }
+    .skip-link:focus{
+      left:1rem; top:1rem; width:auto; height:auto; background:#fff; padding:.75rem 1rem; z-index:9999;
+      border:2px solid var(--primary);
+    }
+    header{
+      position:sticky; top:0; z-index:1000;
+      background:rgba(255,255,255,.92); backdrop-filter:blur(10px);
+      border-bottom:1px solid #f3e1e8;
+    }
+    .nav{
+      display:flex; align-items:center; justify-content:space-between; gap:1rem;
+      padding:.9rem 0;
+    }
+    .brand{
+      display:flex; align-items:center; gap:.75rem; font-weight:800;
+      color:var(--primary-dark);
+    }
+    .brand-mark{
+      width:42px; height:42px; border-radius:50%;
+      background:linear-gradient(135deg, var(--primary), #ff7aa8);
+      display:grid; place-items:center; color:#fff; font-weight:900;
+      box-shadow:var(--shadow);
+      flex:none;
+    }
+    nav ul{
+      list-style:none; display:flex; gap:1rem; padding:0; margin:0; flex-wrap:wrap;
+    }
+    nav a{color:var(--text); font-weight:600}
+    nav a:hover{color:var(--primary)}
+    .hero{
+      padding:4.5rem 0 3rem;
+      background:
+        radial-gradient(circle at top left, rgba(216,27,96,.10), transparent 30%),
+        linear-gradient(180deg, #fff, #fff9fc);
+    }
+    .hero-grid{
+      display:grid; grid-template-columns:1.15fr .85fr; gap:2rem; align-items:center;
+    }
+    .eyebrow{
+      display:inline-block; background:var(--soft); color:var(--primary-dark);
+      padding:.4rem .8rem; border-radius:999px; font-weight:700; font-size:.9rem;
+    }
+    h1{
+      font-size:clamp(2.2rem, 5vw, 4.4rem);
+      line-height:1.05; margin:.9rem 0 1rem;
+      letter-spacing:-.03em;
+    }
+    .lead{font-size:1.08rem; color:var(--muted); max-width:62ch}
+    .cta{
+      display:flex; flex-wrap:wrap; gap:.9rem; margin-top:1.5rem;
+    }
+    .btn{
+      display:inline-flex; align-items:center; justify-content:center;
+      padding:.9rem 1.25rem; border-radius:999px; font-weight:700;
+      border:1px solid transparent;
+    }
+    .btn-primary{background:var(--primary); color:#fff; box-shadow:var(--shadow)}
+    .btn-primary:hover{background:var(--primary-dark)}
+    .btn-secondary{background:#fff; border-color:#f1c5d5}
+    .card{
+      background:#fff; border:1px solid #f6e4ea; border-radius:var(--radius);
+      box-shadow:var(--shadow);
+    }
+    .hero-card{padding:1rem}
+    .stats{
+      display:grid; grid-template-columns:repeat(3,1fr); gap:1rem; margin-top:1.5rem;
+    }
+    .stat{
+      padding:1rem; border-radius:16px; background:#fff; border:1px solid #f5e0e8;
+      text-align:center;
+    }
+    .stat strong{display:block; font-size:1.35rem; color:var(--primary-dark)}
+    section{padding:4rem 0}
+    .section-title{
+      font-size:clamp(1.5rem, 3vw, 2.4rem);
+      margin:0 0 .6rem;
+    }
+    .section-lead{color:var(--muted); max-width:70ch; margin:0 0 1.6rem}
+    .grid{
+      display:grid; gap:1.2rem;
+    }
+    .services-grid{grid-template-columns:repeat(auto-fit, minmax(220px, 1fr))}
+    .service{
+      padding:1.2rem;
+      border:1px solid #f4d9e3;
+      border-radius:18px;
+      background:#fff;
+    }
+    .service h3{margin:.1rem 0 .4rem}
+    .service p{margin:0;color:var(--muted)}
+    .badge{
+      display:inline-block; margin-bottom:.7rem;
+      font-size:.82rem; font-weight:700; color:var(--primary-dark);
+      background:var(--soft); padding:.3rem .6rem; border-radius:999px;
+    }
+    .two-col{display:grid; grid-template-columns:1fr 1fr; gap:1.4rem; align-items:start}
+    .list{
+      margin:.8rem 0 0; padding-left:1.2rem;
+    }
+    .packages-grid{grid-template-columns:repeat(auto-fit, minmax(240px,1fr))}
+    .package{padding:1.2rem}
+    .price{font-size:2rem; font-weight:900; color:var(--primary-dark); margin:.4rem 0 1rem}
+    .faq details{
+      padding:1rem 1.1rem;
+      border:1px solid #f3dbe3;
+      border-radius:16px;
+      background:#fff;
+    }
+    .faq summary{cursor:pointer; font-weight:700}
+    .contact{
+      background:linear-gradient(180deg, #fff, #fff6fa);
+      border-top:1px solid #f4dbe4;
+      border-bottom:1px solid #f4dbe4;
+    }
+    form{
+      display:grid; gap:1rem;
+      padding:1.2rem;
+    }
+    input, select, textarea{
+      width:100%; padding:.95rem 1rem; border-radius:14px;
+      border:1px solid #e7cdd8; font:inherit; background:#fff;
+    }
+    textarea{min-height:130px; resize:vertical}
+    footer{
+      padding:2rem 0; color:var(--muted); font-size:.95rem;
+    }
+    .footer-grid{
+      display:flex; flex-wrap:wrap; justify-content:space-between; gap:1rem;
+      border-top:1px solid #f0dee5; padding-top:1rem;
+    }
+    @media (max-width: 900px){
+      .hero-grid,.two-col{grid-template-columns:1fr}
+      nav ul{gap:.7rem}
+      .stats{grid-template-columns:1fr}
+    }
+  </style>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BeautySalon",
+    "name": "GlowUp Academy",
+    "url": "https://nishanaghimire16.github.io/Glow-up-Academy/",
+    "description": "GlowUp Academy offers beauty services and professional training in Butwal, Nepal.",
+    "image": "https://nishanaghimire16.github.io/Glow-up-Academy/assets/og-cover.jpg",
+    "sameAs": [
+      "https://www.facebook.com/YOUR_PAGE",
+      "https://www.instagram.com/YOUR_PAGE"
+    ],
+    "priceRange": "Custom",
+    "areaServed": {
+      "@type": "Place",
+      "name": "Butwal, Nepal"
+    }
+  }
+  </script>
+</head>
+
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header>
+    <div class="container nav">
+      <a class="brand" href="#home" aria-label="GlowUp Academy home">
+        <span class="brand-mark">G</span>
+        <span>GlowUp Academy</span>
+      </a>
+
+      <nav aria-label="Main navigation">
+        <ul>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#training">Training</a></li>
+          <li><a href="#packages">Packages</a></li>
+          <li><a href="#faq">FAQ</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="home">
+      <div class="container hero-grid">
+        <div>
+          <span class="eyebrow">Beauty Services & Professional Training</span>
+          <h1>GlowUp Academy for Beauty, Skill, and Confidence</h1>
+          <p class="lead">
+            Book trusted beauty services or join hands-on training in nail art, manicure and pedicure, lashes,
+            wedding makeup, party makeup, hair styling, facial care, eyebrow threading, waxing, and more.
+          </p>
+
+          <div class="cta">
+            <a class="btn btn-primary" href="#contact">Book Appointment</a>
+            <a class="btn btn-secondary" href="#services">Explore Services</a>
+          </div>
+
+          <div class="stats" aria-label="Key highlights">
+            <div class="stat"><strong>15+</strong><span>Beauty services</span></div>
+            <div class="stat"><strong>Hands-on</strong><span>Training programs</span></div>
+            <div class="stat"><strong>Modern</strong><span>Stylish results</span></div>
+          </div>
+        </div>
+
+        <div class="card hero-card">
+          <img src="assets/hero.jpg" alt="GlowUp Academy beauty services and training" loading="eager" />
+        </div>
+      </div>
+    </section>
+
+    <section id="services">
+      <div class="container">
+        <h2 class="section-title">Our Main Services</h2>
+        <p class="section-lead">
+          Clear service pages help users and search engines understand what the business offers. Use one service per card
+          and keep the same words in your headings, image alt text, and page copy.
+        </p>
+
+        <div class="grid services-grid">
+          <article class="service">
+            <span class="badge">Nail Care</span>
+            <h3>Nail Art & Extensions</h3>
+            <p>Creative nail designs, extensions, bridal nails, glossy finishes, and custom looks.</p>
+          </article>
+
+          <article class="service">
+            <span class="badge">Hands & Feet</span>
+            <h3>Manicure & Pedicure</h3>
+            <p>Relaxing hand and foot care for soft, clean, and healthy nails.</p>
+          </article>
+
+          <article class="service">
+            <span class="badge">Eyes</span>
+            <h3>Lashes</h3>
+            <p>Classic, volume, and glamorous lash enhancement for beautiful eyes.</p>
+          </article>
+
+          <article class="service">
+            <span class="badge">Bridal</span>
+            <h3>Wedding Makeup</h3>
+            <p>Long-lasting bridal makeup for a glowing and photogenic look.</p>
+          </article>
+
+          <article class="service">
+            <span class="badge">Event</span>
+            <h3>Party Makeup</h3>
+            <p>Fresh and trendy makeup styles for parties and special events.</p>
+          </article>
+
+          <article class="service">
+            <span class="badge">Daily</span>
+            <h3>Self Makeup</h3>
+            <p>Learn easy step-by-step techniques to do your own makeup.</p>
+          </article>
+
+          <article class="service">
+            <span class="badge">Camera Ready</span>
+            <h3>HD Makeup</h3>
+            <p>Smooth, flawless makeup for photos, videos, and special occasions.</p>
+          </article>
+
+          <article class="service">
+            <span class="badge">Everyday</span>
+            <h3>Basic Makeup</h3>
+            <p>Simple makeup for office, college, and daily confidence.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="training" class="contact">
+      <div class="container two-col">
+        <div>
+          <h2 class="section-title">Training Programs</h2>
+          <p class="section-lead">
+            Add a dedicated training section so Google can clearly see that the site is both a salon and an academy.
+          </p>
+
+          <ul class="list">
+            <li>Nail art and nail extension training</li>
+            <li>Manicure and pedicure training</li>
+            <li>Lashes application and styling</li>
+            <li>Wedding, party, self, and HD makeup training</li>
+            <li>Hair colour, hair cut, straightening, and curls training</li>
+            <li>Facial, skin treatment, and face massage training</li>
+            <li>Eyebrow threading, shaping, and waxing training</li>
+            <li>Certificate support after course completion</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <img src="assets/training.jpg" alt="Beauty academy training session at GlowUp Academy" />
+        </div>
+      </div>
+    </section>
+
+    <section id="packages">
+      <div class="container">
+        <h2 class="section-title">Packages</h2>
+        <p class="section-lead">Package pages are useful for local SEO because they combine services into clear search-friendly offers.</p>
+
+        <div class="grid packages-grid">
+          <article class="card package">
+            <span class="badge">Basic Beauty Service</span>
+            <div class="price">Custom</div>
+            <ul class="list">
+              <li>Basic makeup</li>
+              <li>Eyebrow threading</li>
+              <li>Waxing</li>
+              <li>Face massage</li>
+            </ul>
+          </article>
+
+          <article class="card package">
+            <span class="badge">Popular Glam Package</span>
+            <div class="price">Custom</div>
+            <ul class="list">
+              <li>Party makeup</li>
+              <li>Lashes</li>
+              <li>Hair styling</li>
+              <li>Nail art</li>
+            </ul>
+          </article>
+
+          <article class="card package">
+            <span class="badge">Academy Training</span>
+            <div class="price">Custom</div>
+            <ul class="list">
+              <li>Professional courses</li>
+              <li>Hands-on practice</li>
+              <li>All services training</li>
+              <li>Certificate support</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq">
+      <div class="container">
+        <h2 class="section-title">Frequently Asked Questions</h2>
+        <div class="grid faq">
+          <details>
+            <summary>What services does GlowUp Academy provide?</summary>
+            <p>GlowUp Academy provides nail art, makeup, hair styling, facial care, waxing, threading, lashes, and training.</p>
+          </details>
+          <details>
+            <summary>Is this website good for local SEO?</summary>
+            <p>Yes. It uses clear headings, descriptive text, service sections, internal links, and structured data.</p>
+          </details>
+          <details>
+            <summary>What should I replace before publishing?</summary>
+            <p>Replace the phone number, address, image files, and social links with real business details.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="contact">
+      <div class="container two-col">
+        <div>
+          <h2 class="section-title">Contact & Booking</h2>
+          <p class="section-lead">
+            Add your real business information here. Local SEO gets stronger when the name, address, and phone number are consistent everywhere.
+          </p>
+          <p><strong>Address:</strong> Butwal, Nepal</p>
+          <p><strong>Phone:</strong> +977-987654321</p>
+          <p><strong>Email:</strong> hello@glowupacademy.com</p>
+        </div>
+
+        <div class="card">
+          <form>
+            <label>
+              Your Name
+              <input type="text" name="name" placeholder="Enter your name" />
+            </label>
+            <label>
+              Service
+              <select name="service">
+                <option>Nail Art</option>
+                <option>Manicure & Pedicure</option>
+                <option>Lashes</option>
+                <option>Wedding Makeup</option>
+                <option>Party Makeup</option>
+                <option>Self Makeup</option>
+                <option>HD Makeup</option>
+                <option>Basic Makeup</option>
+                <option>Hair Styling</option>
+                <option>Facial / Skin Treatment</option>
+                <option>Eyebrow Threading & Shaping</option>
+                <option>Waxing</option>
+                <option>Training Course</option>
+              </select>
+            </label>
+            <label>
+              Message
+              <textarea name="message" placeholder="Write your booking request or training inquiry"></textarea>
+            </label>
+            <button class="btn btn-primary" type="submit">Send Request</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-grid">
+      <p>© 2026 GlowUp Academy. All rights reserved.</p>
+      <p>Beauty services and training for confident, stylish, and skilled glow-ups.</p>
+    </div>
+  </footer>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>GlowUp Academy | Beauty Services & Training</title>
